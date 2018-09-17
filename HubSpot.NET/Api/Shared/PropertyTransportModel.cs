@@ -8,7 +8,7 @@
     public abstract class PropertyTransportModel<T>
     {
         [DataMember(Name = "properties")]
-        public List<NameValuePair> Properties { get; set; } = new List<NameValuePair>();
+        public List<PropertyValuePair> Properties { get; set; } = new List<PropertyValuePair>();
 
         
         public void ToPropertyTransportModel(T model)
@@ -23,7 +23,7 @@
                 {
                     continue;
                 }
-                Properties.Add(new NameValuePair() { Property = memberAttrib.Name, Value = value.ToString() });
+                Properties.Add(new PropertyValuePair() { Property = memberAttrib.Name, Value = value.ToString() });
             }
         }
 
@@ -37,7 +37,7 @@
             {
                 var memberAttrib = prop.GetCustomAttribute(typeof(DataMemberAttribute)) as DataMemberAttribute;
 
-                NameValuePair pair = Properties.Find(x => x.Property == memberAttrib.Name);
+                PropertyValuePair pair = Properties.Find(x => x.Property == memberAttrib.Name);
                 prop.SetValue(model, pair.Value);
             }
         }
